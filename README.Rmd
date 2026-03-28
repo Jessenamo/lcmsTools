@@ -1,0 +1,61 @@
+# lcmsTools
+
+## Author
+Jesse Namo Ombugadu
+
+## Overview
+`lcmsTools` is an R package for preprocessing and analyzing LC-MS intensity data.
+
+It provides functions to:
+- Clean LC-MS intensity values
+- Compare two groups using fold change
+- Visualize intensity distributions
+
+---
+
+## Functions
+
+### 1. clean_lcms()
+Cleans LC-MS intensity values by:
+- Removing NA and Inf
+- Filtering nonpositive values
+- Applying a minimum intensity threshold
+
+### 2. compare_lcms_fold_change()
+Compares two LC-MS datasets and calculates:
+- Fold change
+- Log2 fold change
+
+### 3. plot_lcms_distribution()
+Creates a histogram of cleaned LC-MS intensity values.
+
+---
+
+## Dataset
+
+### lcms_example
+A simulated LC-MS dataset with:
+- 30 samples
+- Control and Treatment groups
+- Intensity values
+
+---
+
+## Example Usage
+
+```r
+library(lcmsTools)
+
+data(lcms_example)
+
+control <- clean_lcms(
+  lcms_example$intensity[lcms_example$group == "Control"]
+)
+
+treatment <- clean_lcms(
+  lcms_example$intensity[lcms_example$group == "Treatment"]
+)
+
+compare_lcms_fold_change(control, treatment)
+
+plot_lcms_distribution(control)

@@ -1,0 +1,19 @@
+Package: lcmsTools
+Title: Tools for Cleaning and Comparing LC-MS Intensity Data
+Version: 0.0.1
+Authors@R: 
+    person("Jesse Namo", "Ombugadu", email = "jesseombugadu@gmail.com", role = c("aut", "cre"))
+Description: Provides simple tools for preprocessing LC-MS intensity data,
+    comparing two groups using fold change, and plotting intensity distributions.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Imports:
+    graphics
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Depends: 
+    R (>= 3.5)
+LazyData: true
